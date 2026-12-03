@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Repair queue · Bench &amp; Bolt{% endblock %}
+{% block content %}
+<h1>Repair queue</h1>
+<p><a href="/new">+ New repair request</a></p>
+{% if requests %}
+<table>
+  <caption class="hint">Oldest first</caption>
+  <thead><tr><th>#</th><th>Rider</th><th>Bike</th><th>Problem</th><th>Preferred day</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in requests %}
+    <tr>
+      <td><a href="/requests/{{ r.id }}">#{{ r.id }}</a></td>
+      <td>{{ r.rider_label }}</td>
+      <td>{{ r.bike_type }}</td>
+      <td>{{ r.problem }}</td>
+      <td>{{ r.preferred_day or "—" }}</td>
+      <td>{{ r.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="note">No requests yet. Enter the first walk-in request.</p>
+{% endif %}
+{% endblock %}

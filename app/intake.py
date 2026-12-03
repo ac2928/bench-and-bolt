@@ -1,7 +1,8 @@
 """Intake form route (Member A: Aarav)."""
 
-from flask import Blueprint, render_template, request
+from flask import Blueprint, redirect, render_template, request, url_for
 
+from .db import add_request
 from .validation import BIKE_TYPES, validate_request
 
 bp = Blueprint("intake", __name__)
@@ -19,5 +20,6 @@ def new_request():
             ),
             400,
         )
-    # Saving and the queue are Member B's part (db.py, queue page).
-    return render_template("checked.html", values=values)
+    # Save the valid request, then show its receipt (queue part built by Aarav).
+    request_id = add_request(values)
+    return redirect(url_for("queue.detail", request_id=request_id))
