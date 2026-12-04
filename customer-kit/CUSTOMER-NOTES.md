@@ -5,7 +5,7 @@ team. Replace Pending only after a real team decision or observed result.
 
 - Team members / shared repository: Aarav Chopra (ac2928) and Nandish (Denandis; https://github.com/ac2928/bench-and-bolt
 - Selected scenario file and customer: `scenarios/repair-shop.md`, Maya Chen, Bench & Bolt (bike repair).
-- Current stage / next conversation: Review 1 Plan done. Next conversation: change request after the first slice works.
+- Current stage / next conversation: Review 2 First slice done. Next conversation: change request (Needs follow-up flag).
 - Authoritative spec link: [SPEC.md](../SPEC.md)
 - Protected finishing week starts: Pending; check the section schedule.
 
@@ -30,7 +30,7 @@ team. Replace Pending only after a real team decision or observed result.
 
 ## Change request: Not introduced
 
-- First working slice and actual check links: Not yet evidenced.
+- First working slice and actual check links: Working. PR #2 and PR #3 merged; 39 tests pass. See [SPEC section 2](../SPEC.md#2-first-slice).
 - Change introduced / team impact estimate: Pending.
 - Implement / defer decision and reason: Pending.
 - Customer's simulated scope agreement: Pending.

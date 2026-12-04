@@ -6,7 +6,7 @@
 - **Repo:** https://github.com/ac2928/bench-and-bolt
 - **Customer (simulated):** Maya Chen, Bench & Bolt bike repair, from `customer-kit/scenarios/repair-shop.md`
 - **Customer agreement:** [customer-kit/CUSTOMER-NOTES.md](customer-kit/CUSTOMER-NOTES.md)
-- **Status:** Review 1 (Plan) complete. Nothing built yet.
+- **Status:** Review 2 (First slice) done: intake, saving, queue and status rules work. Next: Review 3, the customer's change request.
 - All customer names, data and quotes are fictional. All records are synthetic.
 
 ---
@@ -111,7 +111,43 @@ Stack: Python 3.12, Flask, SQLite, pytest, Playwright for browser checks. Same t
 ---
 
 ## 2 First slice
-Pending.
+
+**Status:** Working. A request is saved, shows in the queue, and changes status by the agreed rules. Merged in PR #2 and PR #3.
+
+### Who built what
+| Part | Built and checked by | Where |
+|---|---|---|
+| Project setup, CI (Black, Pylint, pytest), intake form `/new`, `validation.py`, tests | Aarav (Member A) | PR #2 |
+| `status.py`, `db.py` (SQLite), queue `/queue`, request page `/requests/<id>`, status buttons, tests | Aarav (built Member B's planned part, since it was not in the repo in time for the first slice) | PR #3 |
+| Queue dashboard mockup (used in the design experiment below) | Nandish | Shared with the team, not in the repo |
+| Review of PR #3 | Nandish | Requested, pending |
+
+### Checks
+Automated: 39 tests pass (`tests/`), Black clean, Pylint 10/10, GitHub Actions passing on PR #3.
+
+| Check | Expected | Actual |
+|---|---|---|
+| Valid request (Rider 12, city, "Flat rear tire") | Saved as Pending review, shown in queue with exact values | Pass |
+| Blank problem, unsupported bike type, problem over 240 characters | No record saved, clear error | Pass |
+| Two requests entered | Queue shows oldest first | Pass |
+| Pending review → Completed | Rejected, status unchanged | Pass (400) |
+| Change a Declined or Completed request | Rejected | Pass |
+| Restart the app (new app, same database) | Requests still there | Pass |
+| Request page | Same status as queue, clear next step, never "booked" or "paid" | Pass |
+| Browser: saved 3 requests, moved them to Accepted, Completed and Declined, restarted the app | All still there with the same status | Pass |
+
+### Design experiment
+We compared two queue designs:
+1. A plain table showing only the agreed fields (built).
+2. Nandish's styled dashboard mockup.
+
+We kept the plain table for the first slice, because the mockup used fields outside the agreed data (rider name, phone, bike make/model, color), and the customer agreement says no real contact details. Styling ideas from the mockup can be added later using only the agreed fields.
+
+### Help received
+- AI (Claude) helped explain steps and draft code and tests. Aarav ran and checked everything himself.
+- The simulated customer agreement is not peer review.
+
+**Next:** Review 3, the customer's change request (Needs follow-up flag).
 
 ## 3 Integrated
 Pending.
