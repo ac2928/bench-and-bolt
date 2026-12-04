@@ -5,7 +5,7 @@ team. Replace Pending only after a real team decision or observed result.
 
 - Team members / shared repository: Aarav Chopra (ac2928) and Nandish (Denandis; https://github.com/ac2928/bench-and-bolt
 - Selected scenario file and customer: `scenarios/repair-shop.md`, Maya Chen, Bench & Bolt (bike repair).
-- Current stage / next conversation: Review 2 First slice done. Next conversation: change request (Needs follow-up flag).
+- Current stage / next conversation: Review 3 Integrated built. Next conversation: final acceptance demo.
 - Authoritative spec link: [SPEC.md](../SPEC.md)
 - Protected finishing week starts: Pending; check the section schedule.
 
@@ -28,13 +28,13 @@ team. Replace Pending only after a real team decision or observed result.
 - Open questions: None yet.
 - Design/development/QA owners and cross-reviewers: Aarav = Member A (intake form, validation, tests; reviews Nandish). Nandish = Member B (queue, status/history, persistence, tests; reviews Aarav). See [SPEC.md](../SPEC.md).
 
-## Change request: Not introduced
+## Change request: Implemented (PR #4)
 
 - First working slice and actual check links: Working. PR #2 and PR #3 merged; 39 tests pass. See [SPEC section 2](../SPEC.md#2-first-slice).
-- Change introduced / team impact estimate: Pending.
-- Implement / defer decision and reason: Pending.
-- Customer's simulated scope agreement: Pending.
-- Actual implementation / check evidence: Not yet evidenced.
+- Change introduced / team impact estimate: Needs follow-up flag (yes/no, not a new status). Impact: one data column, one queue column, one line and button on the request page, 8 new tests.
+- Implement / defer decision and reason: Implement now. It is small, keeps the status rules unchanged, and comes before finish week.
+- Customer's simulated scope agreement: Starts as No; set or clear only while Pending review; read-only after; survives restart; queue and request page agree.
+- Actual implementation / check evidence: PR #4; `tests/test_follow_up.py` (8 tests); browser and rejected-action checks in [SPEC section 3](../SPEC.md#3-integrated).
 
 ## Final acceptance: Pending
 

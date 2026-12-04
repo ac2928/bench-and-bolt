@@ -6,7 +6,7 @@
 - **Repo:** https://github.com/ac2928/bench-and-bolt
 - **Customer (simulated):** Maya Chen, Bench & Bolt bike repair, from `customer-kit/scenarios/repair-shop.md`
 - **Customer agreement:** [customer-kit/CUSTOMER-NOTES.md](customer-kit/CUSTOMER-NOTES.md)
-- **Status:** Review 2 (First slice) done: intake, saving, queue and status rules work. Next: Review 3, the customer's change request.
+- **Status:** Review 3 (Integrated) built: whole workflow works and the customer's change (Needs follow-up flag) is done in PR #4. Next: Review 4, peer issue and handoff.
 - All customer names, data and quotes are fictional. All records are synthetic.
 
 ---
@@ -150,7 +150,43 @@ We kept the plain table for the first slice, because the mockup used fields outs
 **Next:** Review 3, the customer's change request (Needs follow-up flag).
 
 ## 3 Integrated
-Pending.
+
+**Status:** The whole workflow works, and the customer's one change (Needs follow-up flag) is built in PR #4.
+
+### Customer change request
+Maya asked: "Could I mark a pending inquiry **Needs follow-up**, so I can find the questions I still need to ask?"
+- **Decision:** Make it now. It is small and does not change the status rules.
+- **Impact estimate:** Data: one new yes/no column (default No; older databases get it automatically). Interface: one column in the queue, one line and one button on the request page. Checks: 8 new tests.
+- **Agreed rules:** Not a new status. Starts as No. Can be set or cleared only while Pending review; after that it stays visible but locked. Survives restart. Queue and request page match. Status rules unchanged.
+
+### Whole workflow check (browser, Dec 4)
+| Step | Expected | Actual |
+|---|---|---|
+| Create Rider 14, city, "Gear skip on hills", Tuesday | Saved as #4, Pending review, shown in queue | Pass |
+| Mark needs follow-up, clear it, mark it again | Queue and request page both show the same value | Pass |
+| Mark Accepted | Next step says no time reserved and nothing charged; follow-up locked, still Yes | Pass |
+| Mark Completed | Completed in queue and request page | Pass |
+| Restart the app | #4 still Completed with Needs follow-up | Pass |
+| Rejected: send Pending → Completed for #5 directly | 400 "That status change is not allowed."; #5 stays Pending review | Pass |
+| Rejected: change the flag on Completed #4 directly | 400 "Follow-up can only be changed while Pending review."; flag unchanged | Pass |
+| Handoff: request page | Same status as queue, clear next step, never "booked" or "paid" | Pass |
+
+Automated: 47 tests pass (`tests/test_follow_up.py` adds 8), Black clean, Pylint 10/10, GitHub Actions passing on PR #4.
+
+### Who built and checked what
+| Part | Who | Where |
+|---|---|---|
+| Follow-up flag code, tests, browser checks | Aarav | PR #4 |
+| Teammate check of PR #4 | Nandish | Requested, pending |
+
+### Real peer observations
+Pending. A classmate will try the app, and their notes go here, kept separate from the simulated customer and AI help.
+
+### Help received
+- AI (Claude) helped draft code, tests and this record. Aarav ran every check himself.
+- The change request comes from the instructor's customer kit. Simulated customer agreement is not peer review.
+
+**Next:** Review 4, a real peer issue, a change, a retest and the handoff.
 
 ## 4 Improve & hand off
 Pending.
