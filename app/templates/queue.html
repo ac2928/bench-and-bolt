@@ -6,7 +6,7 @@
 {% if requests %}
 <table>
   <caption class="hint">Oldest first</caption>
-  <thead><tr><th>#</th><th>Rider</th><th>Bike</th><th>Problem</th><th>Preferred day</th><th>Status</th></tr></thead>
+  <thead><tr><th>#</th><th>Rider</th><th>Bike</th><th>Problem</th><th>Preferred day</th><th>Status</th><th>Follow-up</th></tr></thead>
   <tbody>
   {% for r in requests %}
     <tr>
@@ -16,6 +16,7 @@
       <td>{{ r.problem }}</td>
       <td>{{ r.preferred_day or "—" }}</td>
       <td>{{ r.status }}</td>
+      <td>{{ "Needs follow-up" if r.needs_follow_up else "—" }}</td>
     </tr>
   {% endfor %}
   </tbody>
