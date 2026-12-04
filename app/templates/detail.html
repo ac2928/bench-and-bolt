@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Request #{{ req.id }} · Bench &amp; Bolt{% endblock %}
+{% block content %}
+<h1>Request #{{ req.id }}</h1>
+<p><strong>Status: {{ req.status }}</strong></p>
+<p class="note">Next step: {{ next_step }}</p>
+<ul>
+  <li>Rider: {{ req.rider_label }}</li>
+  <li>Bike type: {{ req.bike_type }}</li>
+  <li>Problem: {{ req.problem }}</li>
+  <li>Preferred day: {{ req.preferred_day or "none given" }} (a wish, not an appointment)</li>
+</ul>
+{% if choices %}
+<form method="post" action="/requests/{{ req.id }}/status">
+  {% for c in choices %}<button name="status" value="{{ c }}">Mark {{ c }}</button> {% endfor %}
+</form>
+{% endif %}
+<p><a href="/queue">← Back to the queue</a></p>
+{% endblock %}
