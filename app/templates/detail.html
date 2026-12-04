@@ -9,7 +9,16 @@
   <li>Bike type: {{ req.bike_type }}</li>
   <li>Problem: {{ req.problem }}</li>
   <li>Preferred day: {{ req.preferred_day or "none given" }} (a wish, not an appointment)</li>
+  <li>Needs follow-up: {{ "Yes" if req.needs_follow_up else "No" }}</li>
 </ul>
+{% if can_flag %}
+<form method="post" action="/requests/{{ req.id }}/follow-up">
+  {% if req.needs_follow_up %}<button name="flag" value="off">Clear follow-up</button>
+  {% else %}<button name="flag" value="on">Mark needs follow-up</button>{% endif %}
+</form>
+{% else %}
+<p class="hint">Follow-up is locked because this request is no longer Pending review.</p>
+{% endif %}
 {% if choices %}
 <form method="post" action="/requests/{{ req.id }}/status">
   {% for c in choices %}<button name="status" value="{{ c }}">Mark {{ c }}</button> {% endfor %}

@@ -5,7 +5,7 @@ import sqlite3
 
 from flask import current_app, g
 
-from .status import PENDING, STATUSES, can_change
+from .status import PENDING, STATUSES, can_change, can_flag
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS requests (
@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS requests (
     problem TEXT NOT NULL,
     preferred_day TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL,
+    needs_follow_up INTEGER NOT NULL DEFAULT 0 CHECK (needs_follow_up IN (0, 1)),
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 """
@@ -36,8 +37,21 @@ def close_db(_error=None):
 def init_db(app):
     os.makedirs(os.path.dirname(app.config["DATABASE"]), exist_ok=True)
     with app.app_context():
-        get_db().executescript(SCHEMA)
+        db = get_db()
+        db.executescript(SCHEMA)
+        add_follow_up_column(db)
     app.teardown_appcontext(close_db)
+
+
+def add_follow_up_column(db):
+    """Older databases were made before the flag existed: add it, default No."""
+    columns = [row["name"] for row in db.execute("PRAGMA table_info(requests)")]
+    if "needs_follow_up" not in columns:
+        db.execute(
+            "ALTER TABLE requests ADD COLUMN needs_follow_up"
+            " INTEGER NOT NULL DEFAULT 0 CHECK (needs_follow_up IN (0, 1))"
+        )
+        db.commit()
 
 
 def add_request(values):
@@ -82,6 +96,20 @@ def change_status(request_id, new_status):
     db.execute(
         "UPDATE requests SET status = ? WHERE id = ? AND status = ?",
         (new_status, request_id, row["status"]),
+    )
+    db.commit()
+    return True
+
+
+def set_follow_up(request_id, needed):
+    """Set or clear the flag only while Pending review. Returns True if saved."""
+    row = get_request(request_id)
+    if row is None or not can_flag(row["status"]):
+        return False
+    db = get_db()
+    db.execute(
+        "UPDATE requests SET needs_follow_up = ? WHERE id = ? AND status = ?",
+        (1 if needed else 0, request_id, PENDING),
     )
     db.commit()
     return True
