@@ -25,3 +25,8 @@ NEXT_STEP = {
 def can_change(current, new):
     """True only if the shop's rules allow moving from current to new."""
     return new in ALLOWED.get(current, ())
+
+
+def can_flag(status):
+    """The Needs follow-up flag can only be set or cleared while Pending review."""
+    return status == PENDING
