@@ -36,13 +36,12 @@ team. Replace Pending only after a real team decision or observed result.
 - Customer's simulated scope agreement: Starts as No; set or clear only while Pending review; read-only after; survives restart; queue and request page agree.
 - Actual implementation / check evidence: PR #4; `tests/test_follow_up.py` (8 tests); browser and rejected-action checks in [SPEC section 3](../SPEC.md#3-integrated).
 
-## Final acceptance: Pending
+## Final acceptance: Conditional (simulated); real peer review pending
 
-- Chosen revision / reproducible setup: Pending.
-- Happy path, rejected action and restart evidence: Not yet evidenced.
-- Simulated customer's acceptance / remaining gaps: Pending.
-- Real peer issue, meaningful change and retest: Not yet evidenced; AI is not a peer.
-- Each member's actual contribution and AI/starter help: Pending.
-
+- Chosen revision / reproducible setup: `main` after PR #4 merge; setup and try-it steps in [README.md](../README.md).
+- Happy path, rejected action and restart evidence: Rider 14 city bike (#4) from Pending review to Completed; Pending → Completed for #5 rejected (400); data and status kept after restart. See [SPEC section 3](../SPEC.md#3-integrated).
+- Simulated customer's acceptance / remaining gaps: Simulated AI role-play on Dec 6, not a real review. Maya accepted conditionally: happy path, rejected action, restart and follow-up flag look met. Unverified: an outside person running it from the README, the teammate's check, and no login (local staff use only).
+- Real peer issue, meaningful change and retest: Pending; waiting on a classmate's issue. AI is not a peer.
+- Each member's actual contribution and AI/starter help: See [SPEC sections 2 and 3](../SPEC.md#2-first-slice). AI (Claude) helped draft code, tests and records; the customer kit is from the instructor.
 Keep proposed, agreed, implemented and checked distinct. A recorded agreement
 is not a passing test. A passing test is not evidence of a real human review.
