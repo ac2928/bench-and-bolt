@@ -6,7 +6,7 @@
 - **Repo:** https://github.com/ac2928/bench-and-bolt
 - **Customer (simulated):** Maya Chen, Bench & Bolt bike repair, from `customer-kit/scenarios/repair-shop.md`
 - **Customer agreement:** [customer-kit/CUSTOMER-NOTES.md](customer-kit/CUSTOMER-NOTES.md)
-- **Status:** Review 3 (Integrated) built: whole workflow works and the customer's change (Needs follow-up flag) is done in PR #4. Next: Review 4, peer issue and handoff.
+- **Status:** Review 4 (Improve and hand off). Workflow, follow-up flag, README setup and simulated customer acceptance done. Waiting on a classmate's issue for the final fix and retest.
 - All customer names, data and quotes are fictional. All records are synthetic.
 
 ---
@@ -188,5 +188,46 @@ Pending. A classmate will try the app, and their notes go here, kept separate fr
 
 **Next:** Review 4, a real peer issue, a change, a retest and the handoff.
 
-## 4 Improve & hand off
-Pending.
+## 4 Improve and hand off
+
+**Selected revision:** `main` (after PR #4) · **Setup and task:** [README.md](README.md) (Mac and Windows steps, plus a "Try it" task)
+**Task given to classmates (Dec 5, class review post):** make a repair request, flag it for follow-up, accept it, complete it, then open an issue with what you tried, anything confusing, and one thing to change.
+
+### Real peer review
+- **Issue:** Pending. Waiting on a classmate.
+- **Fix:** Pending.
+- **Retest:** Pending.
+
+### Simulated customer acceptance (AI role-play, not a real review)
+On Dec 6 I showed the simulated customer (Maya, from the customer kit) my evidence for each story:
+| Story | What I showed | Customer's response |
+|---|---|---|
+| Intake + decision | Rider 14 city bike: Pending review → Accepted → Completed | Met |
+| Rejected action | Pending → Completed for #5 rejected (400), status unchanged | Met |
+| Restart | Requests and statuses kept after restarting the app | Met |
+| Follow-up flag | Set, cleared, locked after Accepted, kept after restart | Met |
+| Handoff | Request page shows the next step, never "booked" or "paid" | Met |
+
+**Result:** conditional acceptance. Still unverified: an outside person running it from the README, the teammate's check, and no login (local staff use only). Recorded in [CUSTOMER-NOTES.md](customer-kit/CUSTOMER-NOTES.md).
+
+### Tests
+47 automated tests pass (`tests/`), Black clean, Pylint 10/10, GitHub Actions passing on `main`.
+
+### Who built and checked what
+| Part | Built by | Checked by |
+|---|---|---|
+| Plan, customer conversation, repo setup, CI | Aarav | Simulated customer (plan only) |
+| Intake form and validation (PR #2) | Aarav | Tests + browser (Aarav) |
+| Saving, queue, status rules (PR #3) | Aarav | Tests + browser (Aarav); Nandish's review requested |
+| Follow-up flag (PR #4) | Aarav | Tests + browser + rejected-action checks (Aarav); Nandish's check requested |
+| Queue dashboard mockup | Nandish | Compared in the section 2 design experiment |
+| README setup and try-it task | Aarav | Classmate retest pending |
+
+### Still needs work
+- No login, so it is safe only as a local staff tool, not on the public internet.
+- A real classmate's run from the README, the fix and the retest are pending.
+- Nandish's checks of PR #3 and PR #4 are pending.
+
+### Help received
+- AI (Claude) helped draft code, tests and these records, and role-played the simulated customer. Aarav ran every check himself.
+- Customer kit and scenario from the instructor.
