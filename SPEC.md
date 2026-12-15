@@ -120,7 +120,7 @@ Stack: Python 3.12, Flask, SQLite, pytest, Playwright for browser checks. Same t
 | Project setup, CI (Black, Pylint, pytest), intake form `/new`, `validation.py`, tests | Aarav (Member A) | PR #2 |
 | `status.py`, `db.py` (SQLite), queue `/queue`, request page `/requests/<id>`, status buttons, tests | Aarav (built Member B's planned part, since it was not in the repo in time for the first slice) | PR #3 |
 | Queue dashboard mockup (used in the design experiment below) | Nandish | Shared with the team, not in the repo |
-| Review of PR #3 | Nandish | Requested, pending |
+| Review of PR #3 | Nandish | Ran it on his laptop and commented on PR #3 |
 
 ### Checks
 Automated: 39 tests pass (`tests/`), Black clean, Pylint 10/10, GitHub Actions passing on PR #3.
@@ -177,7 +177,7 @@ Automated: 47 tests pass (`tests/test_follow_up.py` adds 8), Black clean, Pylint
 | Part | Who | Where |
 |---|---|---|
 | Follow-up flag code, tests, browser checks | Aarav | PR #4 |
-| Teammate check of PR #4 | Nandish | Requested, pending |
+| Teammate check of PR #4 | Nandish | Ran it on his laptop and commented on PR #4 |
 
 ### Real peer observations
 Pending. A classmate will try the app, and their notes go here, kept separate from the simulated customer and AI help.
@@ -218,15 +218,14 @@ On Dec 6 I showed the simulated customer (Maya, from the customer kit) my eviden
 |---|---|---|
 | Plan, customer conversation, repo setup, CI | Aarav | Simulated customer (plan only) |
 | Intake form and validation (PR #2) | Aarav | Tests + browser (Aarav) |
-| Saving, queue, status rules (PR #3) | Aarav | Tests + browser (Aarav); Nandish's review requested |
-| Follow-up flag (PR #4) | Aarav | Tests + browser + rejected-action checks (Aarav); Nandish's check requested |
+| Saving, queue, status rules (PR #3) | Aarav | Tests + browser (Aarav); Nandish (comment on PR #3) |
+| Follow-up flag (PR #4) | Aarav | Tests + browser + rejected-action checks (Aarav); Nandish (comment on PR #4) |
 | Queue dashboard mockup | Nandish | Compared in the section 2 design experiment |
 | README setup and try-it task | Aarav | Classmate retest pending |
 
 ### Still needs work
 - No login, so it is safe only as a local staff tool, not on the public internet.
 - A real classmate's run from the README, the fix and the retest are pending.
-- Nandish's checks of PR #3 and PR #4 are pending.
 
 ### Help received
 - AI (Claude) helped draft code, tests and these records, and role-played the simulated customer. Aarav ran every check himself.
