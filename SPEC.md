@@ -231,3 +231,8 @@ On Dec 6 I showed the simulated customer (Maya, from the customer kit) my eviden
 ### Help received
 - AI (Claude) helped draft code, tests and these records, and role-played the simulated customer. Aarav ran every check himself.
 - Customer kit and scenario from the instructor.
+
+## Final polish (Dec 14, after Review 4)
+
+- Redesigned the pages before the Dec 16 demo: top bar, count cards for each status, color-coded status labels, highlighted follow-up flags, and cleaner forms and buttons.
+- Only the page templates changed (app/templates). Saving, status rules and routes are the same, and all 47 tests still pass.
