@@ -4,7 +4,7 @@
 <h1>New repair request</h1>
 <p class="note">For staff entering a walk-in request. Use a made-up rider label, not a real name.</p>
 {% if errors %}<p class="error" role="alert">Nothing was saved. Fix the fields marked below.</p>{% endif %}
-<form method="post" novalidate>
+<form method="post" novalidate class="card">
   <label for="rider_label">Rider label</label>
   <input id="rider_label" name="rider_label" value="{{ values.rider_label or '' }}" maxlength="30">
   {% if errors.rider_label %}<p class="error">{{ errors.rider_label }}</p>{% endif %}

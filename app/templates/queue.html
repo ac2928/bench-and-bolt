@@ -2,8 +2,15 @@
 {% block title %}Repair queue · Bench &amp; Bolt{% endblock %}
 {% block content %}
 <h1>Repair queue</h1>
-<p><a href="/new">+ New repair request</a></p>
 {% if requests %}
+<div class="stats">
+  <div class="stat pending"><b>{{ requests|selectattr("status", "equalto", "Pending review")|list|length }}</b><span>Pending review</span></div>
+  <div class="stat accepted"><b>{{ requests|selectattr("status", "equalto", "Accepted")|list|length }}</b><span>Accepted</span></div>
+  <div class="stat completed"><b>{{ requests|selectattr("status", "equalto", "Completed")|list|length }}</b><span>Completed</span></div>
+  <div class="stat declined"><b>{{ requests|selectattr("status", "equalto", "Declined")|list|length }}</b><span>Declined</span></div>
+  <div class="stat flagged"><b>{{ requests|selectattr("needs_follow_up")|list|length }}</b><span>Flagged for follow-up</span></div>
+</div>
+<div class="card">
 <table>
   <caption class="hint">Oldest first</caption>
   <thead><tr><th>#</th><th>Rider</th><th>Bike</th><th>Problem</th><th>Preferred day</th><th>Status</th><th>Follow-up</th></tr></thead>
@@ -15,13 +22,15 @@
       <td>{{ r.bike_type }}</td>
       <td>{{ r.problem }}</td>
       <td>{{ r.preferred_day or "—" }}</td>
-      <td>{{ r.status }}</td>
-      <td>{{ "Needs follow-up" if r.needs_follow_up else "—" }}</td>
+      <td><span class="status s-{{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span></td>
+      <td{% if r.needs_follow_up %} class="flag"{% endif %}>{{ "Needs follow-up" if r.needs_follow_up else "—" }}</td>
     </tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
 {% else %}
 <p class="note">No requests yet. Enter the first walk-in request.</p>
 {% endif %}
+<p><a href="/new">+ New repair request</a></p>
 {% endblock %}
